@@ -5,7 +5,9 @@ root.querySelectorAll('.wf-keyboard:empty').forEach(el=>el.innerHTML=keyboard);
 root.querySelectorAll('.wf-phone').forEach(ph=>{if(!ph.querySelector('.wf-status'))ph.insertAdjacentHTML('afterbegin',status);if(!ph.querySelector('.wf-home'))ph.insertAdjacentHTML('beforeend','<div class="wf-home"><span></span></div>')});
 root.insertAdjacentHTML('afterbegin','<div class="wf-tools"><label class="wf-switch"><input type="checkbox" checked><span class="wf-track"></span>'+(root.dataset.ixLabel||'Mostra indici')+'</label></div>');
 const sw=root.querySelector('.wf-switch input');
-const fit=()=>root.querySelectorAll('.wf-canvas').forEach(c=>{const p=c.parentElement,s=getComputedStyle(p),a=p.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),n=getComputedStyle(c).gridTemplateColumns.split(' ').length,w=n*390+(n-1)*24;c.style.zoom=Math.min(+(c.dataset.zoom||.85),a/w)});
+const fit=()=>root.querySelectorAll('.wf-canvas').forEach(c=>{const p=c.parentElement,s=getComputedStyle(p),a=p.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);
+if(c.dataset.zoom){const n=getComputedStyle(c).gridTemplateColumns.split(' ').length;c.style.zoom=Math.min(+c.dataset.zoom,a/(n*390+(n-1)*24));return}
+const one=a/804<.6;c.style.gridTemplateColumns=one?'390px':'';c.style.zoom=Math.min(.85,a/(one?390:804))});
 const draw=()=>{root.querySelectorAll('.wf-ix,.wf-ix-frame').forEach(b=>b.remove());const seen={},placed=new Map();
 root.querySelectorAll('.wf-phone').forEach(ph=>{const f=+ph.dataset.wf,lab=ph.previousElementSibling;
 if(lab&&lab.classList.contains('wf-label')){const s=document.createElement('span');s.className='wf-ix-frame';s.textContent=ph.dataset.wf||'?';lab.prepend(s)}
